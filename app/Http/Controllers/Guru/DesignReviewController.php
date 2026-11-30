@@ -15,7 +15,7 @@ class DesignReviewController extends Controller
     {
         abort_unless($request->user()->hasRole('guru'), 403);
 
-        return view('guru.reviews.index', [
+        return view('guru.review.index', [
             'aspects' => config('review.aspects'),
             'types' => config('review.types'),
             'choices' => config('survey.choices'),
