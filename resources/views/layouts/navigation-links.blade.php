@@ -11,6 +11,7 @@
                 ['Akun', 'admin.users.index', 'admin.users.*', 'people'],
                 ['Misi', 'admin.missions.index', 'admin.missions.*', 'flag'],
                 ['Checklist uji fungsi', 'admin.checks.index', 'admin.checks.*', 'survey'],
+                ['Log revisi', 'admin.revisions.index', 'admin.revisions.*', 'survey'],
             ]],
         ];
     } elseif ($user->hasRole('guru')) {
@@ -21,6 +22,7 @@
                 ['Progres per kelas', 'guru.progress.index', 'guru.progress.*', 'progress'],
                 ['Observasi', 'guru.observations.index', 'guru.observations.*', 'observe'],
                 ['Rekap angket', 'guru.survey.index', 'guru.survey.*', 'survey'],
+                ['Telaah rancangan', 'guru.reviews.index', 'guru.reviews.*', 'survey'],
             ]],
         ];
     } elseif ($user->hasRole('siswa')) {

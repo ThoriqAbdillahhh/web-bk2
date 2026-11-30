@@ -24,8 +24,8 @@ class User extends Authenticatable
         'email',
         'password',
         'nickname',
-        'bio',
         'classroom_id',
+        'consent_at',
     ];
 
     /**
@@ -44,7 +44,8 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',  
+        'email_verified_at' => 'datetime',
+        'consent_at' => 'datetime',
         'password' => 'hashed',
     ];
 
@@ -82,4 +83,15 @@ class User extends Authenticatable
     {
         return $this->hasMany(Observation::class, 'observer_id');
     }
+
+        public function consultationRequests(): HasMany
+    {
+        return $this->hasMany(ConsultationRequest::class);
+    }
+
+    public function designReviews(): HasMany
+    {
+    return $this->hasMany(DesignReview::class, 'reviewer_id');
+    }
+
 }

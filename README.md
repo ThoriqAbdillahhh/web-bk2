@@ -64,3 +64,15 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Production setup
+
+Configure production environment variables with `APP_ENV=production`, `APP_DEBUG=false`, PostgreSQL connection details, `SESSION_DRIVER=database`, and `SESSION_SECURE_COOKIE=true`. Then run:
+
+```sh
+php artisan migrate --force
+php artisan db:seed --force
+php artisan app:create-admin --name="Administrator" --email="admin@example.com"
+```
+
+The database seeder creates roles, mission content, and the function checklist; it does not create user accounts or sample activity. The admin command prompts for a password without displaying it, requires at least 12 characters, and refuses to create a second administrator. Add teacher and student accounts from the admin panel after signing in.
